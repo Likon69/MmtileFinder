@@ -1,43 +1,46 @@
+<p align="center">
+  <img src="image.webp" alt="MmtileFinder screenshot" width="900"/>
+</p>
+
 # MmtileFinder
 
-Petit outil WPF pour retrouver un fichier `.mmtile` (MaNGOS / Recast) sans
-devoir sortir la calculette à chaque fois.
+Small WPF tool to find a `.mmtile` file (MaNGOS / Recast) without
+reaching for the calculator every time.
 
-Tu choisis ton dossier `mmaps`, tu tapes un truc du genre `Kalimdor_40_33`
-ou `-571 -4236`, et l'outil te dit quel fichier ouvrir.
+Pick your `mmaps` folder, type something like `Kalimdor_40_33` or
+`-571 -4236`, and the tool tells you which file to open.
 
-## Lancer
+## Run
 
 ```bash
 dotnet run
 ```
 
-C'est tout. Aucun setup, aucune dépendance exotique.
+That's it. No setup, no exotic dependencies.
 
-## Ce que tu peux taper dans le champ recherche
+## What you can type in the search box
 
-| Tu tapes | C'est quoi |
-|---|---|
-| `Kalimdor_40_33` | nom de continent, ordre **Y_X** (convention extracteur MaNGOS) |
-| `1_33_40` | map numérique, ordre **X_Y** |
-| `0013340.mmtile` | nom de fichier brut |
-| `-571 -4236` | coordonnées monde (utilise la map sélectionnée) |
-| `x=-571, y=-4236, map=1` | idem, avec map explicite |
+| Input                     | Meaning                                                   |
+|---------------------------|-----------------------------------------------------------|
+| `Kalimdor_40_33`          | continent name, **Y_X** order (MaNGOS extractor style)   |
+| `1_33_40`                 | numeric map, **X_Y** order                                |
+| `0013340.mmtile`          | raw filename                                              |
+| `-571 -4236`              | world coordinates (uses the selected map)                 |
+| `x=-571, y=-4236, map=1`  | same, with explicit map                                   |
 
-À chaque recherche tu obtiens la tile demandée + ses 8 voisines, avec
-pour chacune : présence / absence dans le dossier, bornes X/Y en yards,
-et chemin complet. Double-clic sur une ligne pour ouvrir l'explorateur
-Windows sur le fichier.
+Each search shows the requested tile + its 8 neighbours, with for
+each: present / missing in the folder, X/Y bounds in yards, full
+path. Double-click a row to open Windows Explorer on the file.
 
-Les maps présentes dans le dossier sont détectées automatiquement et
-listées dans le menu déroulant.
+Maps present in the folder are auto-detected and listed in the
+dropdown.
 
 ## Notes
 
-- `SIZE = 533.333 yards` (1600/3). La tile (32, 32) est centrée sur (0, 0).
-- Le nom de fichier mmtile : `MAP(3 chiffres) + tileX(2) + tileY(2) + ".mmtile"`.
-- Exemple : `Kalimdor_40_33` (Y_X) → `0013340.mmtile`.
+- `SIZE = 533.333 yards` (1600/3). Tile (32, 32) is centered on (0, 0).
+- mmtile filename format: `MAP(3 digits) + tileX(2) + tileY(2) + ".mmtile"`.
+- Example: `Kalimdor_40_33` (Y_X) → `0013340.mmtile`.
 
-## Licence
+## License
 
-MIT, fais-en ce que tu veux.
+MIT, do whatever you want with it.
