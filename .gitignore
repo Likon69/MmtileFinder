@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Misc
+*.log
+*.tmp

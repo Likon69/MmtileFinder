@@ -1,0 +1,100 @@
+<Window x:Class="MmtileFinder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mmtile Finder" Height="640" Width="900"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="Margin" Value="4,0"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel LastChildFill="True">
+        <!-- Status bar -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#F0F0F0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready."/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Folder picker -->
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="mmaps folder:" Style="{StaticResource LabelStyle}"/>
+                <TextBox  Grid.Column="1" x:Name="FolderBox" Padding="4,2"
+                          TextChanged="FolderBox_TextChanged"/>
+                <Button   Grid.Column="2" Content="Browse..." Click="Browse_Click"/>
+            </Grid>
+
+            <!-- Search row -->
+            <Grid Grid.Row="1" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Search:" Style="{StaticResource LabelStyle}"/>
+                <TextBox  Grid.Column="1" x:Name="QueryBox" Padding="4,2"
+                          KeyDown="QueryBox_KeyDown"
+                          ToolTip="Examples:&#x0a;  Kalimdor_40_33&#x0a;  1_33_40&#x0a;  0013340.mmtile&#x0a;  -571 -4236"/>
+                <ComboBox  Grid.Column="2" x:Name="MapBox" Width="180" Margin="4,0" SelectedIndex="0"
+                           ToolTip="Maps detected in the folder. Used as the default map for bare numeric queries (1_33_40) or coordinate searches."/>
+                <Button   Grid.Column="3" Content="Find" Click="Find_Click" IsDefault="True"/>
+                <Button   Grid.Column="4" Content="List all" Click="ListAll_Click"/>
+            </Grid>
+
+            <!-- Hint -->
+            <TextBlock Grid.Row="2" Margin="0,0,0,6" Foreground="#888"
+                       Text="Tip: 'Kalimdor_40_33' (Y_X) or '1_33_40' (X_Y) or world coords 'X Y'."
+                       FontStyle="Italic"/>
+
+            <!-- Result list -->
+            <Border Grid.Row="3" BorderBrush="#CCC" BorderThickness="1">
+                <ListView x:Name="ResultsView" MouseDoubleClick="ResultsView_DoubleClick"
+                          SelectionChanged="ResultsView_SelectionChanged">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="mmtile file" Width="130"
+                                            DisplayMemberBinding="{Binding FileName}"/>
+                            <GridViewColumn Header="MaNGOS name" Width="170"
+                                            DisplayMemberBinding="{Binding MangosName}"/>
+                            <GridViewColumn Header="World bounds (yards)" Width="240"
+                                            DisplayMemberBinding="{Binding BoundsText}"/>
+                            <GridViewColumn Header="Status" Width="100"
+                                            DisplayMemberBinding="{Binding Status}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+
+            <!-- Detail panel -->
+            <Border Grid.Row="4" Margin="0,10,0,0" Padding="8" Background="#F7F7F7"
+                    BorderBrush="#DDD" BorderThickness="1" CornerRadius="3">
+                <TextBlock x:Name="DetailText" Text="No selection." TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

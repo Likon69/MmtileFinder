@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MmtileFinder</RootNamespace>
+    <AssemblyName>MmtileFinder</AssemblyName>
+    <LangVersion>12.0</LangVersion>
+    <Version>1.0.0</Version>
+    <Authors>Texy6</Authors>
+    <Product>Mmtile Finder</Product>
+    <Description>Quick utility to locate mmtile files by continent/zone or by world coordinates (MaNGOS / Recast).</Description>
+  </PropertyGroup>
+
+</Project>
